@@ -24,7 +24,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://reypulgoworkhard.github.io/rey-pulgo-portfolio/'),
+  metadataBase: new URL('https://reypulgoworkhard.github.io/'),
   title: {
     default: 'RENANTE "REY" PULGO JR. | Business Operations & AI-Enabled Digital Solutions Professional',
     template: '%s | REY PULGO',
