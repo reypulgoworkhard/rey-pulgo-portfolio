@@ -1,0 +1,11 @@
+# robots.txt for REY PULGO Portfolio
+# https://reypulgo.com
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://reypulgo.com/sitemap.xml
+
+# Host
+Host: https://reypulgo.com
