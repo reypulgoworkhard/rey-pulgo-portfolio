@@ -24,7 +24,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://reypulgo.com'),
+  metadataBase: new URL('https://reypulgoworkhard.github.io/rey-pulgo-portfolio/'),
   title: {
     default: 'RENANTE "REY" PULGO JR. | Business Operations & AI-Enabled Digital Solutions Professional',
     template: '%s | REY PULGO',
@@ -71,7 +71,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://reypulgo.com',
+    url: 'https://reypulgoworkhard.github.io/rey-pulgo-portfolio/',
     siteName: 'REY PULGO | Business Operations & AI-Enabled Digital Solutions',
     title: 'RENANTE "REY" PULGO JR. | Business Operations & AI-Enabled Digital Solutions Professional',
     description: "I don't just complete tasks. I help businesses organize, operate, and grow through reliable support, efficient processes, intelligent technology, and practical digital solutions.",
@@ -128,8 +128,8 @@ export default function RootLayout({
               '@type': 'Person',
               name: 'Renante "Rey" Pulgo Jr.',
               alternateName: 'REY PULGO',
-              url: 'https://reypulgo.com',
-              image: 'https://reypulgo.com/profile.jpg',
+              url: 'https://reypulgoworkhard.github.io/rey-pulgo-portfolio/',
+              image: 'https://reypulgoworkhard.github.io/rey-pulgo-portfolio/profile.jpg',
               sameAs: [
                 'https://linkedin.com/in/reypulgo',
                 'https://github.com/reypulgo',
