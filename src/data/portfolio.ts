@@ -1342,6 +1342,57 @@ export const slaContent = {
   },
 };
 
+// ============================================================================
+// Privacy - what the site collects and how it is used (renders on /privacy)
+// ============================================================================
+
+export const privacyContent = {
+  intro:
+    "This is a personal portfolio site with no accounts, no databases, and no advertising. This page explains the small amount of data it handles and what happens to it.",
+  lastUpdated: "2026-12-07",
+  sections: [
+    {
+      title: "What I Collect",
+      items: [
+        "Contact and change-request forms: the name, email, phone number, and company you type into the form, plus your message.",
+        "Nothing else. The site is static — form submissions are emailed to me and are not stored on the website itself.",
+        "I do not collect data from visitors who never submit a form.",
+      ],
+    },
+    {
+      title: "Analytics",
+      body: "This site uses Plausible Analytics, a privacy-friendly, cookieless analytics tool. Plausible sets no cookies, stores no personal data, does not fingerprint devices, and cannot identify individual visitors. No consent banner is needed because no personal data is processed.",
+    },
+    {
+      title: "How Your Information Is Used",
+      items: [
+        "To reply to your inquiry or process your change request.",
+        "To communicate with you about a project you engage me for.",
+        "Your information is never sold, rented, or shared with third parties for marketing.",
+      ],
+    },
+    {
+      title: "Storage and Retention",
+      body: "Form submissions land in my email inbox and exist only there and in my reply. I keep correspondence only as long as the inquiry or project needs it, and delete it sooner on request.",
+    },
+    {
+      title: "Third-Party Services",
+      items: [
+        "Plausible Analytics — cookieless traffic statistics (see above).",
+        "Calendly — the booking link opens Calendly's own service, governed by their privacy policy. Nothing is shared unless you choose to book a call.",
+      ],
+    },
+    {
+      title: "Your Choices",
+      body: "You can ask me at any time to show you, correct, or delete the information you sent me. Just reply to any email from me or write to the address below — no forms, no verification hoops.",
+    },
+  ],
+  contact: {
+    title: "Privacy Questions",
+    body: "For any question or request about your data, email me directly:",
+  },
+};
+
 export const testimonialsContent = {
   intro: "What clients say about working with me. Every engagement below has a full case study.",
   testimonials: [

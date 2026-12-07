@@ -724,7 +724,7 @@ export function Contact() {
                   {/* Privacy Note */}
                   <p className="font-body text-caption text-text-muted text-center">
                     By submitting this form, you agree to our{' '}
-                    <a href="#" className="text-accent hover:underline">Privacy Policy</a>
+                    <a href="/privacy/" className="text-accent hover:underline">Privacy Policy</a>
                     {' '}and consent to being contacted regarding your inquiry.
                   </p>
                 </form>

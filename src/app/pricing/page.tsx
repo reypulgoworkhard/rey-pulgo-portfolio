@@ -575,6 +575,11 @@ export default function PricingPage() {
                           <Button type="submit" isLoading={isSubmitting} fullWidth>
                             {isSubmitting ? 'Submitting…' : 'Submit Change Request'}
                           </Button>
+                          <p className="mt-4 font-body text-caption text-text-muted text-center">
+                            By submitting this form, you agree to our{' '}
+                            <a href="/privacy/" className="text-accent hover:underline">Privacy Policy</a>
+                            {' '}and consent to being contacted regarding your request.
+                          </p>
                         </motion.form>
                       )}
                     </AnimatePresence>
