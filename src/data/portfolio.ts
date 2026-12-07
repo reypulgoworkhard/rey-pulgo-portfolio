@@ -1088,6 +1088,15 @@ export const contactContent = {
     "Proposal within 48 hours of discovery call",
   ],
   formOptions: {
+    projectTypes: [
+      { label: "E-commerce Store Management", value: "ecommerce" },
+      { label: "AI Automation & Workflows", value: "ai" },
+      { label: "Project & Operations Management", value: "operations" },
+      { label: "CRM & Funnel Setup", value: "crm" },
+      { label: "Marketing & Social Media", value: "marketing" },
+      { label: "Customer Support Operations", value: "support" },
+      { label: "Something Else", value: "other" },
+    ],
     services: [
       { label: "Digital Marketing & Social Media", value: "digital-marketing" },
       { label: "Project & Property Management", value: "project-property-management" },
@@ -1112,6 +1121,21 @@ export const contactContent = {
       { label: "$5K–$10K/mo (Retainer)", value: "5-10k-retainer" },
       { label: "$10K–$20K/mo (Retainer)", value: "10-20k-retainer" },
       { label: "Let's discuss", value: "discuss" },
+    ],
+    ecommercePlatforms: [
+      { label: "Shopify", value: "shopify" },
+      { label: "WooCommerce", value: "woocommerce" },
+      { label: "Amazon", value: "amazon" },
+      { label: "eBay", value: "ebay" },
+      { label: "Etsy", value: "etsy" },
+      { label: "Other platform", value: "other" },
+    ],
+    dataVolumes: [
+      { label: "Small — under 1,000 records", value: "small" },
+      { label: "Medium — 1,000 to 10,000 records", value: "medium" },
+      { label: "Large — 10,000 to 100,000 records", value: "large" },
+      { label: "Enterprise — over 100,000 records", value: "enterprise" },
+      { label: "Not sure yet", value: "unsure" },
     ],
   },
 };

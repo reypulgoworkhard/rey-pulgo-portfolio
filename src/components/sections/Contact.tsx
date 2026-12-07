@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/Button';
 import { cn, isValidEmail, isValidPhone } from '@/lib/utils';
 
 interface FormData {
+  projectType: string;
   name: string;
   email: string;
   phone: string;
@@ -16,6 +17,8 @@ interface FormData {
   budget: string;
   timeline: string;
   message: string;
+  ecommercePlatform: string;
+  dataVolume: string;
 }
 
 interface FormErrors {
@@ -27,6 +30,7 @@ interface FormErrors {
 
 export function Contact() {
   const [formData, setFormData] = useState<FormData>({
+    projectType: '',
     name: '',
     email: '',
     phone: '',
@@ -35,6 +39,8 @@ export function Contact() {
     budget: '',
     timeline: '',
     message: '',
+    ecommercePlatform: '',
+    dataVolume: '',
   });
 
   const [errors, setErrors] = useState<FormErrors>({});
@@ -114,6 +120,7 @@ export function Contact() {
     setSubmitStatus('success');
     setIsSubmitting(false);
     setFormData({
+      projectType: '',
       name: '',
       email: '',
       phone: '',
@@ -122,12 +129,15 @@ export function Contact() {
       budget: '',
       timeline: '',
       message: '',
+      ecommercePlatform: '',
+      dataVolume: '',
     });
     setTouched({});
   };
 
   const handleReset = () => {
     setFormData({
+      projectType: '',
       name: '',
       email: '',
       phone: '',
@@ -136,6 +146,8 @@ export function Contact() {
       budget: '',
       timeline: '',
       message: '',
+      ecommercePlatform: '',
+      dataVolume: '',
     });
     setErrors({});
     setTouched({});
@@ -330,6 +342,94 @@ export function Contact() {
                             </a>
                           </p>
                         </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  {/* Step 1: Project Type */}
+                  <div>
+                    <label htmlFor="projectType" className="block font-body text-body-sm font-medium text-text-primary mb-2">
+                      What do you need help with? <span className="text-accent" aria-hidden="true">*</span>
+                    </label>
+                    <select
+                      id="projectType"
+                      name="projectType"
+                      value={formData.projectType}
+                      onChange={handleChange}
+                      className={cn(
+                        'w-full px-4 py-3 rounded-xl bg-primary-secondary border transition-colors duration-fast',
+                        'focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent',
+                        'border-border hover:border-border-light'
+                      )}
+                      disabled={isSubmitting}
+                    >
+                      <option value="">Select a project type</option>
+                      {contactContent.formOptions.projectTypes.map((opt) => (
+                        <option key={opt.value} value={opt.value}>{opt.label}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Conditional fields per project type */}
+                  <AnimatePresence mode="wait">
+                    {formData.projectType === 'ecommerce' && (
+                      <motion.div
+                        key="ecommerce-platform"
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        transition={{ duration: 0.3, ease: 'easeOut' }}
+                      >
+                        <label htmlFor="ecommercePlatform" className="block font-body text-body-sm font-medium text-text-primary mb-2">
+                          Platform
+                        </label>
+                        <select
+                          id="ecommercePlatform"
+                          name="ecommercePlatform"
+                          value={formData.ecommercePlatform}
+                          onChange={handleChange}
+                          className={cn(
+                            'w-full px-4 py-3 rounded-xl bg-primary-secondary border transition-colors duration-fast',
+                            'focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent',
+                            'border-border hover:border-border-light'
+                          )}
+                          disabled={isSubmitting}
+                        >
+                          <option value="">Select a platform</option>
+                          {contactContent.formOptions.ecommercePlatforms.map((opt) => (
+                            <option key={opt.value} value={opt.value}>{opt.label}</option>
+                          ))}
+                        </select>
+                      </motion.div>
+                    )}
+                    {formData.projectType === 'ai' && (
+                      <motion.div
+                        key="ai-data-volume"
+                        initial={{ opacity: 0, y: -10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -10 }}
+                        transition={{ duration: 0.3, ease: 'easeOut' }}
+                      >
+                        <label htmlFor="dataVolume" className="block font-body text-body-sm font-medium text-text-primary mb-2">
+                          Data Volume
+                        </label>
+                        <select
+                          id="dataVolume"
+                          name="dataVolume"
+                          value={formData.dataVolume}
+                          onChange={handleChange}
+                          className={cn(
+                            'w-full px-4 py-3 rounded-xl bg-primary-secondary border transition-colors duration-fast',
+                            'focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent',
+                            'border-border hover:border-border-light'
+                          )}
+                          disabled={isSubmitting}
+                        >
+                          <option value="">Select data volume</option>
+                          {contactContent.formOptions.dataVolumes.map((opt) => (
+                            <option key={opt.value} value={opt.value}>{opt.label}</option>
+                          ))}
+                        </select>
                       </motion.div>
                     )}
                   </AnimatePresence>
