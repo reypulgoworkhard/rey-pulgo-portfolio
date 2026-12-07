@@ -11,6 +11,7 @@ const navItems = [
   { href: '#ai', label: 'AI Workflows' },
   { href: '#experience', label: 'Experience' },
   { href: '#projects', label: 'Projects' },
+  { href: '/blog', label: 'Blog' },
   { href: '#contact', label: 'Contact' },
 ];
 
@@ -24,8 +25,8 @@ export function Navbar() {
       const scrolled = window.scrollY > 20;
       setIsScrolled(scrolled);
 
-      // Determine active section
-      const sections = navItems.map(item => item.href);
+      // Determine active section (skip route links — querySelector only handles hashes)
+      const sections = navItems.filter(item => item.href.startsWith('#')).map(item => item.href);
       const currentSection = sections.find(section => {
         const element = document.querySelector(section);
         if (element) {
@@ -75,10 +76,10 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                onClick={(e) => {
+                onClick={item.href.startsWith('#') ? (e) => {
                   e.preventDefault();
                   scrollToSection(item.href);
-                }}
+                } : undefined}
                 className={cn(
                   'font-body text-body-sm font-medium transition-colors duration-fast relative',
                   activeSection === item.href
@@ -144,7 +145,7 @@ export function Navbar() {
           id="mobile-menu"
           className={cn(
             'md:hidden overflow-hidden transition-all duration-normal ease-out-expo',
-            isMobileMenuOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+            isMobileMenuOpen ? 'max-h-[28rem] opacity-100' : 'max-h-0 opacity-0'
           )}
           role="navigation"
           aria-label="Mobile navigation"
@@ -154,10 +155,10 @@ export function Navbar() {
               <Link
                 key={item.href}
                 href={item.href}
-                onClick={(e) => {
+                onClick={item.href.startsWith('#') ? (e) => {
                   e.preventDefault();
                   scrollToSection(item.href);
-                }}
+                } : undefined}
                 className={cn(
                   'block font-body text-body-base font-medium transition-colors duration-fast',
                   activeSection === item.href ? 'text-accent' : 'text-text-secondary'

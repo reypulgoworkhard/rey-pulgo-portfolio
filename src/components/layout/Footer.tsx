@@ -22,6 +22,7 @@ export function Footer() {
       { label: 'Projects', href: '#projects' },
       { label: 'AI Workflows', href: '#ai' },
       { label: 'How I Work', href: '#process' },
+      { label: 'Blog', href: '/blog' },
     ],
     resources: [
       { label: 'View Resume', href: personalInfo.resumePath, download: true },
