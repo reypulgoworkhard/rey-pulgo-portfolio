@@ -1258,3 +1258,62 @@ export const pricingContent = {
     },
   ],
 };
+
+// ============================================================================
+// SLA - Public communication SLA & live status (renders on /sla)
+// ============================================================================
+
+export const slaContent = {
+  intro:
+    "A public, measurable service standard for how I communicate. Response times apply to business hours (Mon–Fri, 9:00–18:00 PHT), and performance is tracked against them.",
+  hours: {
+    title: "Business Hours",
+    timezone: "PHT (UTC+8)",
+    days: "Monday – Friday",
+    schedule: "9:00 – 18:00",
+    note: "Messages outside business hours are queued and answered the next business morning.",
+  },
+  commitments: [
+    {
+      metric: "First response",
+      target: "< 4 business hours",
+      description: "Every email, form inquiry, or DM gets a human reply within 4 business hours.",
+    },
+    {
+      metric: "Status update cadence",
+      target: "Every 48 hours",
+      description: "Active projects receive a written progress update at least every 2 business days.",
+    },
+    {
+      metric: "Scope-change assessment",
+      target: "< 2 business days",
+      description: "Change requests are assessed for cost and timeline impact within 2 business days.",
+    },
+    {
+      metric: "Meeting scheduling",
+      target: "< 3 business days",
+      description: "Requested calls are booked within 3 business days via Calendly.",
+    },
+    {
+      metric: "Post-delivery support reply",
+      target: "< 1 business day",
+      description: "Support questions after delivery are answered within one business day.",
+    },
+  ],
+  escalation: {
+    title: "If I Miss a Commitment",
+    description:
+      "If a response time is missed, the next invoice for that engagement is reduced by 10% — self-applied, no chasing required.",
+    steps: [
+      "Note the missed commitment with dates in a reply to the project thread.",
+      "I confirm the miss and apply the credit on the next invoice.",
+      "Repeated misses trigger a process review before the next project starts.",
+    ],
+  },
+  currentStatus: {
+    title: "Current Availability",
+    status: "Open for new projects",
+    detail: "Taking Starter and Professional tier projects with a ~2-week lead time. Enterprise engagements booked from January 2027.",
+    asOf: "2026-12-07",
+  },
+};
