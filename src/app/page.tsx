@@ -9,6 +9,7 @@ import { WhyWorkWithMe } from '@/components/sections/WhyWorkWithMe';
 import { Experience } from '@/components/sections/Experience';
 import { Skills } from '@/components/sections/Skills';
 import { Projects } from '@/components/sections/Projects';
+import { Testimonials } from '@/components/sections/Testimonials';
 import { Process } from '@/components/sections/Process';
 import { Education } from '@/components/sections/Education';
 import { Contact } from '@/components/sections/Contact';
@@ -27,6 +28,7 @@ export default function Home() {
         <Experience />
         <Skills />
         <Projects />
+        <Testimonials />
         <Process />
         <Education />
         <Contact />

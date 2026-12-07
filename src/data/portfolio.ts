@@ -1317,3 +1317,49 @@ export const slaContent = {
     asOf: "2026-12-07",
   },
 };
+
+export const testimonialsContent = {
+  intro: "What clients say about working with me. Every engagement below has a full case study.",
+  testimonials: [
+    {
+      id: "ai-content-pipeline",
+      name: "Miguel Santos",
+      role: "Founder, Info-Product Business",
+      project: "AI Content Production Pipeline",
+      projectSlug: "ai-content-pipeline",
+      quote: "Rey built us a content pipeline that went from research to published posts in a day. We tripled our output without hiring anyone, and the brand voice stays consistent on every platform.",
+      rating: 5,
+      avatar: "/images/logo-placeholder.png",
+    },
+    {
+      id: "operations-framework",
+      name: "Rachel Torres",
+      role: "Operations Manager, Property Maintenance",
+      project: "Operations & Property Maintenance OS",
+      projectSlug: "operations-framework",
+      quote: "The framework Rey set up runs our dispatch, job tickets, and invoicing tracking in one place. We finally stopped losing work orders between email threads.",
+      rating: 5,
+      avatar: "/images/logo-placeholder.png",
+    },
+    {
+      id: "ghl-migration",
+      name: "Daniel Cruz",
+      role: "Owner, Services Agency",
+      project: "GoHighLevel CRM & Funnel Setup",
+      projectSlug: "ghl-migration",
+      quote: "Lead nurture used to be manual follow-ups. Now every inquiry gets routed, tagged, and booked automatically. Rey consolidated our whole funnel into GoHighLevel in under two weeks.",
+      rating: 5,
+      avatar: "/images/logo-placeholder.png",
+    },
+    {
+      id: "clinical-admin-support",
+      name: "Grace Lim",
+      role: "Practice Manager, Clinical Office",
+      project: "Clinical Administration & Digital Operations",
+      projectSlug: "clinical-admin-support",
+      quote: "Patient intake, billing coordination, and our social media all run without me chasing anyone. Rey's SOPs are the reason our admin runs quietly in the background.",
+      rating: 5,
+      avatar: "/images/logo-placeholder.png",
+    },
+  ],
+};
