@@ -148,7 +148,7 @@ export function Footer() {
         <div className="mt-12 lg:mt-16 pt-8 lg:pt-12 border-t border-border">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="font-body text-body-sm text-text-muted">
-              © {currentYear} Renante "Rey" Pulgo Jr. All rights reserved.
+              © {currentYear} Renante &quot;Rey&quot; Pulgo Jr. All rights reserved.
             </p>
             <p className="font-body text-body-sm text-text-muted">
               Built with Next.js, Tailwind CSS, and Framer Motion

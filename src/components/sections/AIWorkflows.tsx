@@ -211,7 +211,7 @@ export function AIWorkflows() {
                                     transition={{ duration: 0.3, delay: 0.2 + pIndex * 0.05 }}
                                     className="font-body text-body-sm text-text-secondary bg-primary-secondary/50 border border-border rounded-lg p-3 italic"
                                   >
-                                    "{prompt}"
+                                    &quot;{prompt}&quot;
                                   </motion.div>
                                 ))}
                               </div>

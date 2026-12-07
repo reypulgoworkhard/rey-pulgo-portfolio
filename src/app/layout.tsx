@@ -118,6 +118,14 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
         {/* Preload critical assets */}
         <link rel="preload" as="image" href="/hero-bg.jpg" />
+        {/* Privacy-friendly analytics (cookieless, no consent banner needed) — see docs/analytics.md */}
+        {process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN && (
+          <script
+            defer
+            data-domain={process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN}
+            src={process.env.NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL || 'https://plausible.io/js/script.js'}
+          />
+        )}
       </head>
       <body className="font-body text-text-primary bg-primary antialiased">
         <script

@@ -115,7 +115,7 @@ export function Navbar() {
               }}
               className="btn-primary text-body-sm"
             >
-              Let's Work Together
+              Let&apos;s Work Together
             </Link>
           </div>
 
@@ -176,7 +176,7 @@ export function Navbar() {
                 }}
                 className="btn-secondary w-full text-center"
               >
-                Let's Work Together
+                Let&apos;s Work Together
               </Link>
             </div>
           </div>

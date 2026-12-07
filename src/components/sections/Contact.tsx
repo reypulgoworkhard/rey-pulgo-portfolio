@@ -166,7 +166,7 @@ export function Contact() {
             <svg className="w-4 h-4 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h4M8 12l2-2m0 4l-2-2m-6 4h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
             </svg>
-            Let's Work Together
+            Let&apos;s Work Together
           </span>
           <h2 id="contact-heading" className="font-heading text-display-xl font-bold text-text-primary mb-6">
             Ready to <span className="text-accent">Start a Conversation?</span>
@@ -187,7 +187,7 @@ export function Contact() {
             <Card variant="elevated" padding="lg" className="h-full">
               <CardHeader className="mb-8">
                 <h3 className="font-heading text-display-lg font-semibold text-text-primary">
-                  Let's Talk About Your Project
+                  Let&apos;s Talk About Your Project
                 </h3>
               </CardHeader>
               <CardContent className="space-y-6">
@@ -281,7 +281,7 @@ export function Contact() {
                   Send a Message
                 </h3>
                 <p className="font-body text-body-base text-text-secondary mt-2">
-                  Fill out the form and I'll get back to you within 24 hours.
+                  Fill out the form and I&apos;ll get back to you within 24 hours.
                 </p>
               </CardHeader>
               <CardContent>
@@ -304,7 +304,7 @@ export function Contact() {
                           <div>
                             <p className="font-body text-body-sm font-medium">Message Sent Successfully!</p>
                             <p className="font-body text-caption text-green-300 mt-0.5">
-                              Thank you for reaching out. I'll get back to you within 24 hours.
+                              Thank you for reaching out. I&apos;ll get back to you within 24 hours.
                             </p>
                           </div>
                         </div>
@@ -646,7 +646,7 @@ export function Contact() {
               Prefer a Direct Conversation?
             </h3>
             <p className="font-body text-body-lg text-text-secondary mb-8 max-w-xl mx-auto">
-              Skip the form and book a discovery call directly. We'll discuss your needs, explore fit, and outline next steps — no obligation.
+              Skip the form and book a discovery call directly. We&apos;ll discuss your needs, explore fit, and outline next steps — no obligation.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a
