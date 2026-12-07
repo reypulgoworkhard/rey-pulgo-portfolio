@@ -98,6 +98,9 @@ export function AIWorkflows() {
                       <img
                         src={platform.logo}
                         alt={`${platform.name} logo`}
+                        width={40}
+                        height={40}
+                        loading="lazy"
                         className="w-10 h-10 object-contain"
                       />
                     ) : (
