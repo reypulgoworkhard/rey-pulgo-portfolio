@@ -1142,3 +1142,119 @@ export const socialLinks = [
     ariaLabel: "Send Email",
   },
 ];
+
+// ============================================================================
+// PRICING - Transparent pricing & scope-change tracker (renders on /pricing)
+// ============================================================================
+
+export const pricingContent = {
+  intro: "Clear scope, itemised estimates, and no surprise invoices. Pick a starting point below — every engagement is scoped line by line before we begin.",
+  tabs: {
+    breakdown: "Pricing Breakdown",
+    tracker: "Scope-Change Tracker",
+  },
+  tiers: [
+    {
+      name: "Starter",
+      price: "$2,500",
+      priceNote: "starting from, per project",
+      description: "For focused, well-defined projects: one system set up, one process fixed, one campaign launched.",
+      features: [
+        "One scoped deliverable (CRM setup, campaign, or workflow)",
+        "Process documentation & handover",
+        "2 revision rounds",
+        "Email support for 30 days after delivery",
+      ],
+      featured: false,
+      ctaLabel: "Start a Starter Project",
+    },
+    {
+      name: "Professional",
+      price: "$7,500",
+      priceNote: "starting from, per project",
+      description: "For growing teams that need operations, AI workflows, and marketing running as one system.",
+      features: [
+        "Multi-system setup (CRM + automation + AI workflows)",
+        "SOP library & team training session",
+        "Weekly progress reporting",
+        "Unlimited revision rounds within scope",
+        "60 days of post-delivery support",
+      ],
+      featured: true,
+      ctaLabel: "Start a Professional Project",
+    },
+    {
+      name: "Enterprise",
+      price: "$15,000",
+      priceNote: "starting from, per engagement",
+      description: "A full operations partnership: audit, rebuild, and managed running of your back office.",
+      features: [
+        "Full business operations audit",
+        "Custom AI workflow suite & dashboards",
+        "Dedicated support channel & SLAs",
+        "Monthly strategy reviews",
+        "Retainer conversion option",
+      ],
+      featured: false,
+      ctaLabel: "Book an Enterprise Call",
+    },
+  ],
+  lineItems: [
+    { service: "Business Operations Audit", range: "$500–$1,500", billing: "One-time" },
+    { service: "Process Documentation & SOPs", range: "$300–$1,200", billing: "Per process" },
+    { service: "CRM Setup & Migration (GoHighLevel, HubSpot)", range: "$800–$2,500", billing: "Per project" },
+    { service: "Workflow Automation (Zapier, Make)", range: "$150–$600", billing: "Per workflow" },
+    { service: "AI Content Pipeline Setup", range: "$600–$1,800", billing: "Per project" },
+    { service: "Social Media Management", range: "$800–$2,000 / mo", billing: "Monthly retainer" },
+    { service: "Paid Ads Management (Meta, Google)", range: "$500–$1,500 + 15% of spend", billing: "Setup + % of spend" },
+    { service: "Customer Support Setup (helpdesk, macros, SLAs)", range: "$700–$2,000", billing: "Per project" },
+    { service: "Virtual / Executive Assistance", range: "$10–$25 / hr", billing: "Hourly" },
+    { service: "Data Entry, Cleanup & Enrichment", range: "$15–$35 / hr", billing: "Hourly" },
+    { service: "Creative Production (design, video)", range: "$50–$150", billing: "Per asset" },
+  ],
+  principles: [
+    {
+      title: "No Surprises",
+      description: "The estimate you approve is the invoice you pay. If a cost isn't in the estimate, it doesn't appear on the bill.",
+    },
+    {
+      title: "Itemised Estimates",
+      description: "Every quote breaks into line items you can add, remove, or rescope — so you only pay for the work you actually need.",
+    },
+    {
+      title: "Value-Based",
+      description: "Pricing reflects the outcome, not the hours logged. A workflow that saves your team 20 hours a week pays for itself.",
+    },
+  ],
+  scopeChange: {
+    intro: "Scope changes happen. Every change request is logged, assessed, and approved before any work starts — so the budget you agreed to is the budget you keep.",
+    process: [
+      { step: "1", title: "Submit", description: "Describe the change in the form below. You get a reference number instantly." },
+      { step: "2", title: "Assess", description: "I map the impact on timeline and cost within 2 business days." },
+      { step: "3", title: "Approve", description: "You approve the updated estimate — nothing proceeds without your sign-off." },
+      { step: "4", title: "Deliver", description: "The change is built, documented, and added to the delivery log." },
+    ],
+    log: [
+      { id: "CR-2026-001", date: "2026-09-30", change: "Added 3 follow-up email sequences to onboarding automation", impact: "+6 hrs, no timeline change", status: "Delivered" },
+      { id: "CR-2026-002", date: "2026-10-17", change: "Refreshed ad creative set with new brand colors", impact: "+2 hrs, no timeline change", status: "Delivered" },
+      { id: "CR-2026-003", date: "2026-11-05", change: "Added WhatsApp notification channel to lead-routing automation", impact: "+4 hrs, no timeline change", status: "Approved" },
+      { id: "CR-2026-004", date: "2026-11-14", change: "Reduce reporting dashboard cadence from weekly to daily", impact: "Awaiting impact assessment", status: "Submitted" },
+      { id: "CR-2026-005", date: "2026-11-21", change: "Expand CRM migration to include legacy ticket history", impact: "Estimating timeline & cost impact", status: "Assessing" },
+      { id: "CR-2026-006", date: "2026-11-28", change: "Spanish-language macros for support helpdesk", impact: "Out of scope — new estimate issued", status: "Rejected" },
+    ],
+  },
+  faq: [
+    {
+      question: "How does project pricing work?",
+      answer: "Every engagement starts with a scoped, itemised estimate. You approve the line items before work begins, and the approved estimate is the price — no surprise invoices. Starter projects begin at $2,500, Professional at $7,500, and Enterprise engagements at $15,000.",
+    },
+    {
+      question: "What happens if the scope changes mid-project?",
+      answer: "Change requests are submitted through the scope-change tracker, assessed within 2 business days, and only proceed with your written approval. Approved changes update the estimate before any work starts.",
+    },
+    {
+      question: "Do you offer monthly retainers?",
+      answer: "Yes. Social media management, virtual assistance, and data work run on hourly or monthly retainers, and any project tier can convert to a retainer after delivery. Retainer rates are locked for 12 months.",
+    },
+  ],
+};
