@@ -72,8 +72,62 @@ export default function PricingPage() {
     { id: 'tracker' as const, label: pricingContent.tabs.tracker },
   ];
 
+  const siteUrl = 'https://reypulgoworkhard.github.io/rey-pulgo-portfolio';
+  const pricingUrl = `${siteUrl}/pricing/`;
+
+  const jsonLdBreadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 2, name: 'Pricing', item: pricingUrl },
+    ],
+  };
+
+  const jsonLdService = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Business Operations & AI Workflow Services',
+    provider: { '@type': 'Person', name: 'Renante "Rey" Pulgo Jr.', url: `${siteUrl}/` },
+    areaServed: 'Worldwide',
+    description: pricingContent.intro,
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Project Pricing Tiers',
+      itemListElement: pricingContent.tiers.map((tier) => ({
+        '@type': 'Offer',
+        name: tier.name,
+        price: tier.price,
+        priceCurrency: 'USD',
+        description: tier.description,
+      })),
+    },
+  };
+
+  const jsonLdFaq = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: pricingContent.faq.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdService) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq) }}
+      />
       <Navbar />
       <ServiceWorkerRegister />
       <main id="main-content" className="pt-16 sm:pt-20">
