@@ -577,7 +577,7 @@ export default function PricingPage() {
                           </Button>
                           <p className="mt-4 font-body text-caption text-text-muted text-center">
                             By submitting this form, you agree to our{' '}
-                            <a href="/privacy/" className="text-accent hover:underline">Privacy Policy</a>
+                            <Link href="/privacy/" className="text-accent hover:underline">Privacy Policy</Link>
                             {' '}and consent to being contacted regarding your request.
                           </p>
                         </motion.form>

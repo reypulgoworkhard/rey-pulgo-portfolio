@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { contactContent, personalInfo } from '@/data/portfolio';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
@@ -724,7 +725,7 @@ export function Contact() {
                   {/* Privacy Note */}
                   <p className="font-body text-caption text-text-muted text-center">
                     By submitting this form, you agree to our{' '}
-                    <a href="/privacy/" className="text-accent hover:underline">Privacy Policy</a>
+                    <Link href="/privacy/" className="text-accent hover:underline">Privacy Policy</Link>
                     {' '}and consent to being contacted regarding your inquiry.
                   </p>
                 </form>
