@@ -4,6 +4,6 @@ const nextConfig = {
   output: 'export',
   trailingSlash: true,
   basePath: '/rey-pulgo-portfolio',
-}
+};
 
-export default nextConfig
+export default nextConfig;
