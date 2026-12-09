@@ -14,5 +14,20 @@
       <image:caption>Portfolio homepage featuring services, projects, and expertise</image:caption>
     </image:image>
   </url>
+  <url>
+    <loc>https://reypulgo.com/case-studies</loc>
+  </url>
+  <url>
+    <loc>https://reypulgo.com/case-studies/ai-content-pipeline</loc>
+  </url>
+  <url>
+    <loc>https://reypulgo.com/case-studies/operations-framework</loc>
+  </url>
+  <url>
+    <loc>https://reypulgo.com/case-studies/ghl-migration</loc>
+  </url>
+  <url>
+    <loc>https://reypulgo.com/case-studies/clinical-admin-support</loc>
+  </url>
 
 </urlset>
