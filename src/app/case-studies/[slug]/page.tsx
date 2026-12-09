@@ -1,12 +1,13 @@
 import { notFound } from 'next/navigation';
 import { caseStudiesContent } from '@/data/portfolio';
 import CaseStudyClient from './CaseStudyClient';
+import { SITE_URL } from '@/lib/site-config';
 
 export function generateStaticParams() {
   return caseStudiesContent.caseStudies.map((cs) => ({ slug: cs.slug }));
 }
 
-const BASE_URL = 'https://reypulgoworkhard.github.io/rey-pulgo-portfolio';
+const BASE_URL = SITE_URL;
 
 export default function CaseStudyPage({ params }: { params: { slug: string } }) {
   const caseStudy = caseStudiesContent.caseStudies.find((cs) => cs.slug === params.slug);

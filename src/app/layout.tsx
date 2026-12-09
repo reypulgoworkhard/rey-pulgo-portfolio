@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, Space_Grotesk } from 'next/font/google';
 import './globals.css';
+import { SITE_URL, SITE_DOMAIN, SITE_NAME } from '@/lib/site-config';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -24,7 +25,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://reypulgoworkhard.github.io/'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'RENANTE "REY" PULGO JR. | Business Operations & AI-Enabled Digital Solutions Professional',
     template: '%s | REY PULGO',
@@ -71,8 +72,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://reypulgoworkhard.github.io/rey-pulgo-portfolio/',
-    siteName: 'REY PULGO | Business Operations & AI-Enabled Digital Solutions',
+    url: `${SITE_URL}/`,
+    siteName: SITE_NAME,
     title: 'RENANTE "REY" PULGO JR. | Business Operations & AI-Enabled Digital Solutions Professional',
     description: "I don't just complete tasks. I help businesses organize, operate, and grow through reliable support, efficient processes, intelligent technology, and practical digital solutions.",
     images: [
@@ -121,7 +122,7 @@ export default function RootLayout({
         {/* Preload critical assets */}
         <link rel="preload" as="image" href="/hero-bg.jpg" />
         {/* Privacy-conscious analytics: Plausible, cookieless (<1KB), no consent banner */}
-        <script defer data-domain="reypulgoworkhard.github.io" src="https://plausible.io/js/script.js" />
+        <script defer data-domain={process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN || SITE_DOMAIN} src="https://plausible.io/js/script.js" />
       </head>
       <body className="font-body text-text-primary bg-primary antialiased">
         <script
@@ -132,8 +133,8 @@ export default function RootLayout({
               '@type': 'Person',
               name: 'Renante "Rey" Pulgo Jr.',
               alternateName: 'REY PULGO',
-              url: 'https://reypulgoworkhard.github.io/rey-pulgo-portfolio/',
-              image: 'https://reypulgoworkhard.github.io/rey-pulgo-portfolio/profile.jpg',
+              url: `${SITE_URL}/`,
+              image: `${SITE_URL}/profile.jpg`,
               sameAs: [
                 'https://linkedin.com/in/reypulgo',
                 'https://github.com/reypulgo',

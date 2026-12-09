@@ -16,9 +16,10 @@ import { StatusWidget } from '@/components/sections/StatusWidget';
 import { Contact } from '@/components/sections/Contact';
 import { MobileCTABar } from '@/components/ui/MobileCTABar';
 import { pricingContent } from '@/data/portfolio';
+import { SITE_URL } from '@/lib/site-config';
 
 export default function Home() {
-  const siteUrl = 'https://reypulgoworkhard.github.io/rey-pulgo-portfolio';
+  const siteUrl = SITE_URL;
 
   const jsonLdBreadcrumb = {
     '@context': 'https://schema.org',
@@ -74,7 +75,7 @@ export default function Home() {
               '@context': 'https://schema.org',
               '@type': 'BreadcrumbList',
               itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://reypulgoworkhard.github.io/rey-pulgo-portfolio/' },
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
               ],
             },
             {

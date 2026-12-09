@@ -8,10 +8,11 @@ Privacy-friendly, cookieless page analytics — no consent banner needed (GDPR-c
 
 ## How to activate (Plausible Cloud — recommended, zero ops)
 
-1. Sign up at [plausible.io](https://plausible.io) and add site `reypulgoworkhard.github.io`
-2. Repo → Settings → Secrets and variables → Actions → **Variables** tab → add:
-   - `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` = `reypulgoworkhard.github.io`
-3. Push to `main` (or re-run the Deploy workflow). Done — the script goes live.
+1. Sign up at [plausible.io](https://plausible.io) and add site `rey-pulgo-portfolio.vercel.app`
+2. Set the domain: in the Vercel project → Settings → Environment Variables, add
+   - `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` = `rey-pulgo-portfolio.vercel.app`
+   For the GitHub Pages build, add the same variable in Repo → Settings → Secrets and variables → Actions → **Variables**.
+3. Redeploy (push to `main` or re-run the Deploy workflow). Done — the script goes live.
 
 Optional: self-hosted Plausible/Umami — additionally set `NEXT_PUBLIC_PLAUSIBLE_SCRIPT_URL` to your instance's script URL (e.g. `https://analytics.yourdomain.com/js/script.js`). Umami users: use the Plausible-compatible snippet from your Umami docs or swap the tag in `layout.tsx` for Umami's `data-website-id` form.
 

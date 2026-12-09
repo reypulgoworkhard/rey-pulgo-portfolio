@@ -7,6 +7,7 @@ import { pricingContent } from '@/data/portfolio';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
+import { SITE_URL } from '@/lib/site-config';
 import { useState } from 'react';
 
 export default function PricingPage() {
@@ -584,8 +585,8 @@ export default function PricingPage() {
               '@context': 'https://schema.org',
               '@type': 'BreadcrumbList',
               itemListElement: [
-                { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://reypulgoworkhard.github.io/rey-pulgo-portfolio/' },
-                { '@type': 'ListItem', position: 2, name: 'Pricing', item: 'https://reypulgoworkhard.github.io/rey-pulgo-portfolio/pricing' },
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+                { '@type': 'ListItem', position: 2, name: 'Pricing', item: `${SITE_URL}/pricing` },
               ],
             },
             {
