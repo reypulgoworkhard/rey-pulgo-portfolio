@@ -104,6 +104,8 @@ export const metadata: Metadata = {
   classification: 'Professional Portfolio',
 };
 
+import { ExitIntentModal } from '@/components/ui/ExitIntentModal';
+
 export default function RootLayout({
   children,
 }: {
@@ -118,6 +120,8 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
         {/* Preload critical assets */}
         <link rel="preload" as="image" href="/hero-bg.jpg" />
+        {/* Privacy-conscious analytics: Plausible, cookieless (<1KB), no consent banner */}
+        <script defer data-domain="reypulgoworkhard.github.io" src="https://plausible.io/js/script.js" />
       </head>
       <body className="font-body text-text-primary bg-primary antialiased">
         <script
@@ -165,6 +169,11 @@ export default function RootLayout({
           }}
         />
         {children}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); }); }`,
+          }}
+        />
       </body>
     </html>
   );

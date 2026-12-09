@@ -14,9 +14,9 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
     const baseStyles = 'rounded-xl transition-all duration-normal';
 
     const variantStyles = {
-      default: 'bg-primary-card border border-border',
-      elevated: 'bg-primary-card shadow-card',
-      outlined: 'bg-transparent border-2 border-border',
+      default: 'bg-primary-card/75 backdrop-blur-md border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.3)]',
+      elevated: 'bg-primary-card/85 backdrop-blur-lg border border-white/15 shadow-card hover:shadow-card-hover',
+      outlined: 'bg-white/[0.02] backdrop-blur-sm border border-white/10',
     };
 
     const paddingStyles = {

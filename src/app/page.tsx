@@ -5,11 +5,13 @@ import { About } from '@/components/sections/About';
 import { Services } from '@/components/sections/Services';
 import { AIWorkflows } from '@/components/sections/AIWorkflows';
 import { WhyWorkWithMe } from '@/components/sections/WhyWorkWithMe';
+import { Testimonials } from '@/components/sections/Testimonials';
 import { Experience } from '@/components/sections/Experience';
 import { Skills } from '@/components/sections/Skills';
 import { Projects } from '@/components/sections/Projects';
 import { Process } from '@/components/sections/Process';
 import { Education } from '@/components/sections/Education';
+import { StatusWidget } from '@/components/sections/StatusWidget';
 import { Contact } from '@/components/sections/Contact';
 
 export default function Home() {
@@ -22,13 +24,45 @@ export default function Home() {
         <Services />
         <AIWorkflows />
         <WhyWorkWithMe />
+        <Testimonials />
         <Experience />
         <Skills />
         <Projects />
         <Process />
         <Education />
+        <StatusWidget />
         <Contact />
       </main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify([
+            {
+              '@context': 'https://schema.org',
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://reypulgoworkhard.github.io/rey-pulgo-portfolio/' },
+              ],
+            },
+            {
+              '@context': 'https://schema.org',
+              '@type': 'FAQPage',
+              mainEntity: [
+                {
+                  '@type': 'Question',
+                  name: 'How long does a GoHighLevel setup take?',
+                  acceptedAnswer: { '@type': 'Answer', text: 'A standard GoHighLevel setup typically takes 1-3 weeks depending on scope and integrations required.' },
+                },
+                {
+                  '@type': 'Question',
+                  name: 'What services do you offer?',
+                  acceptedAnswer: { '@type': 'Answer', text: 'Business operations, AI workflows, no-code development, digital marketing, creative design, and technical support.' },
+                },
+              ],
+            },
+          ]),
+        }}
+      />
       <Footer />
     </>
   );

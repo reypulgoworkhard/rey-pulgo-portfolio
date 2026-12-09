@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { contactContent, personalInfo } from '@/data/portfolio';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
+import { NewsletterSignup } from '@/components/ui/NewsletterSignup';
 import { cn, isValidEmail, isValidPhone } from '@/lib/utils';
 
 interface FormData {
@@ -12,6 +13,9 @@ interface FormData {
   email: string;
   phone: string;
   company: string;
+  projectType: string;
+  ecommercePlatform: string;
+  dataVolume: string;
   service: string;
   budget: string;
   timeline: string;
@@ -31,6 +35,9 @@ export function Contact() {
     email: '',
     phone: '',
     company: '',
+    projectType: '',
+    ecommercePlatform: '',
+    dataVolume: '',
     service: '',
     budget: '',
     timeline: '',
@@ -118,6 +125,9 @@ export function Contact() {
       email: '',
       phone: '',
       company: '',
+      projectType: '',
+      ecommercePlatform: '',
+      dataVolume: '',
       service: '',
       budget: '',
       timeline: '',
@@ -132,6 +142,9 @@ export function Contact() {
       email: '',
       phone: '',
       company: '',
+      projectType: '',
+      ecommercePlatform: '',
+      dataVolume: '',
       service: '',
       budget: '',
       timeline: '',
@@ -330,6 +343,101 @@ export function Contact() {
                             </a>
                           </p>
                         </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  {/* Project Type Selector (first step) */}
+                  <div>
+                    <label htmlFor="projectType" className="block font-body text-body-sm font-medium text-text-primary mb-2">
+                      What are you building?
+                    </label>
+                    <select
+                      id="projectType"
+                      name="projectType"
+                      value={formData.projectType}
+                      onChange={handleChange}
+                      className={cn(
+                        'w-full px-4 py-3 rounded-xl bg-primary-secondary border transition-colors duration-fast',
+                        'focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent',
+                        'border-border hover:border-border-light'
+                      )}
+                      disabled={isSubmitting}
+                    >
+                      <option value="">Select a project type</option>
+                      {contactContent.formOptions.projectTypes.map((opt) => (
+                        <option key={opt.value} value={opt.value}>{opt.label}</option>
+                      ))}
+                    </select>
+                    {formData.projectType && (
+                      <p className="mt-1.5 font-body text-caption text-text-muted">
+                        {contactContent.formOptions.projectTypes.find(o => o.value === formData.projectType)?.description}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Conditional: E-commerce platform */}
+                  <AnimatePresence>
+                    {formData.projectType === 'ecommerce' && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        <label htmlFor="ecommercePlatform" className="block font-body text-body-sm font-medium text-text-primary mb-2">
+                          E-commerce Platform
+                        </label>
+                        <select
+                          id="ecommercePlatform"
+                          name="ecommercePlatform"
+                          value={formData.ecommercePlatform}
+                          onChange={handleChange}
+                          className={cn(
+                            'w-full px-4 py-3 rounded-xl bg-primary-secondary border transition-colors duration-fast',
+                            'focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent',
+                            'border-border hover:border-border-light'
+                          )}
+                          disabled={isSubmitting}
+                        >
+                          <option value="">Select a platform</option>
+                          {contactContent.formOptions.ecommercePlatforms.map((opt) => (
+                            <option key={opt.value} value={opt.value}>{opt.label}</option>
+                          ))}
+                        </select>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
+                  {/* Conditional: AI data volume */}
+                  <AnimatePresence>
+                    {formData.projectType === 'ai' && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: 'auto' }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.3 }}
+                      >
+                        <label htmlFor="dataVolume" className="block font-body text-body-sm font-medium text-text-primary mb-2">
+                          Expected Data Volume
+                        </label>
+                        <select
+                          id="dataVolume"
+                          name="dataVolume"
+                          value={formData.dataVolume}
+                          onChange={handleChange}
+                          className={cn(
+                            'w-full px-4 py-3 rounded-xl bg-primary-secondary border transition-colors duration-fast',
+                            'focus:outline-none focus:ring-2 focus:ring-accent/20 focus:border-accent',
+                            'border-border hover:border-border-light'
+                          )}
+                          disabled={isSubmitting}
+                        >
+                          <option value="">Select data volume</option>
+                          {contactContent.formOptions.dataVolumes.map((opt) => (
+                            <option key={opt.value} value={opt.value}>{opt.label}</option>
+                          ))}
+                        </select>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -641,6 +749,9 @@ export function Contact() {
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8, delay: 0.5, ease: 'easeOut' }}
         >
+          <div className="mb-12">
+            <NewsletterSignup />
+          </div>
           <div className="bg-primary-card border border-border rounded-2xl p-8 lg:p-12 max-w-3xl mx-auto">
             <h3 className="font-heading text-display-lg font-bold text-text-primary mb-4">
               Prefer a Direct Conversation?

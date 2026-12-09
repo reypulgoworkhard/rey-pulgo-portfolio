@@ -195,6 +195,9 @@ export function Hero() {
                     ref={profileImgRef}
                     src={personalInfo.profileImage}
                     alt="Rey Pulgo - Business Operations & Digital Solutions Professional"
+                    width={512}
+                    height={512}
+                    fetchPriority="high"
                     className="w-full h-full object-cover"
                     onError={(e) => {
                       e.currentTarget.style.display = 'none';

@@ -22,6 +22,8 @@ export function Footer() {
       { label: 'Projects', href: '#projects' },
       { label: 'AI Workflows', href: '#ai' },
       { label: 'How I Work', href: '#process' },
+      { label: 'SLA', href: '/sla' },
+      { label: 'Pricing', href: '/pricing' },
     ],
     resources: [
       { label: 'View Resume', href: personalInfo.resumePath, download: true },
@@ -150,9 +152,17 @@ export function Footer() {
             <p className="font-body text-body-sm text-text-muted">
               © {currentYear} Renante "Rey" Pulgo Jr. All rights reserved.
             </p>
-            <p className="font-body text-body-sm text-text-muted">
-              Built with Next.js, Tailwind CSS, and Framer Motion
-            </p>
+            <div className="flex flex-col md:flex-row items-center gap-4">
+              <Link
+                href="/sla"
+                className="font-body text-body-sm text-accent bg-accent/10 px-3 py-1 rounded-full border border-accent/20 hover:bg-accent/20 transition-colors duration-fast"
+              >
+                We reply within 24h — see our SLA
+              </Link>
+              <p className="font-body text-body-sm text-text-muted">
+                Built with Next.js, Tailwind CSS, and Framer Motion
+              </p>
+            </div>
           </div>
         </div>
       </div>
