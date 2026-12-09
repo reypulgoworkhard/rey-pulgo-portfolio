@@ -14,6 +14,7 @@ import { Process } from '@/components/sections/Process';
 import { Education } from '@/components/sections/Education';
 import { StatusWidget } from '@/components/sections/StatusWidget';
 import { Contact } from '@/components/sections/Contact';
+import { MobileCTABar } from '@/components/ui/MobileCTABar';
 import { pricingContent } from '@/data/portfolio';
 
 export default function Home() {
@@ -96,6 +97,9 @@ export default function Home() {
         }}
       />
       <Footer />
+      {/* Bottom padding so the fixed mobile CTA bar never covers the footer */}
+      <div className="md:hidden h-20" aria-hidden="true" />
+      <MobileCTABar />
     </>
   );
 }

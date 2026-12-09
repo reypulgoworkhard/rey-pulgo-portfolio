@@ -24,11 +24,14 @@ export function NewsletterSignup() {
     setErrorMessage('');
 
     try {
-      // Simulate API call / Formspree / ConvertKit integration
-      await new Promise(resolve => setTimeout(resolve, 1000));
-
-      // In production, you can replace this with fetch('https://formspree.io/f/YOUR_FORM_ID', ...)
-      // or your ConvertKit/EmailJS endpoint.
+      const formId = process.env.NEXT_PUBLIC_FORMSPREE_NEWSLETTER_ID;
+      if (!formId) throw new Error('missing form id');
+      const res = await fetch(`https://formspree.io/f/${formId}`, {
+        method: 'POST',
+        body: JSON.stringify({ email, name, source: 'newsletter' }),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error('submission failed');
       setStatus('success');
       setEmail('');
       setName('');

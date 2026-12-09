@@ -1,7 +1,8 @@
-const CACHE = 'rey-pulgo-v1';
+const CACHE = 'rey-pulgo-v2';
 const PRECACHE = [
   '/',
   '/site.webmanifest',
+  '/offline.html',
   '/favicon.png',
   '/apple-touch-icon.png',
   '/hero-bg.jpg',
@@ -37,8 +38,8 @@ self.addEventListener('fetch', (e) => {
           caches.open(CACHE).then((c) => c.put(req, clone));
         }
         return res;
-      }).catch(() => cached);
+      }).catch(() => cached || caches.match('/offline.html'));
       return cached || network;
-    })
+    }).catch(() => caches.match('/offline.html'))
   );
 });

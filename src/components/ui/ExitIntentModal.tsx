@@ -56,9 +56,14 @@ export function ExitIntentModal() {
     setStatus('loading');
     setErrorMessage('');
     try {
-      // In production, post to Formspree / ConvertKit endpoint:
-      // await fetch('https://formspree.io/f/YOUR_FORM_ID', { method: 'POST', body: JSON.stringify({ email, leadMagnet: '5-minute-audit' }), headers: { 'Content-Type': 'application/json' } });
-      await new Promise((resolve) => setTimeout(resolve, 900));
+      const formId = process.env.NEXT_PUBLIC_FORMSPREE_LEAD_ID;
+      if (!formId) throw new Error('missing form id');
+      const res = await fetch(`https://formspree.io/f/${formId}`, {
+        method: 'POST',
+        body: JSON.stringify({ email, leadMagnet: '5-minute-audit' }),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error('submission failed');
       setStatus('success');
       setEmail('');
       try {
