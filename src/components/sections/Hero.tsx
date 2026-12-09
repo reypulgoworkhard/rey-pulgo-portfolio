@@ -115,7 +115,7 @@ export function Hero() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.5, ease: 'easeOut' }}
               >
-                I'm Rey Pulgo, a business operations and digital solutions professional with over a decade of experience across logistics, project management, customer service, technical support, digital marketing, and administrative operations.
+                I&apos;m Rey Pulgo, a business operations and digital solutions professional with over a decade of experience across logistics, project management, customer service, technical support, digital marketing, and administrative operations.
                 <br /><br />
                 I combine real-world business experience with modern digital tools and Artificial Intelligence to help businesses stay organized, operate efficiently, and execute better.
               </motion.div>
@@ -127,7 +127,7 @@ export function Hero() {
                 transition={{ duration: 0.8, delay: 0.6, ease: 'easeOut' }}
               >
                 <Button size="lg" rightIcon={<span>→</span>} className="group">
-                  Let's Work Together
+                  Let&apos;s Work Together
                 </Button>
                 <Link
                   href="#services"

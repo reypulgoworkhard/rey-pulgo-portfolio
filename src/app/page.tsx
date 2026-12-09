@@ -1,5 +1,6 @@
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { ServiceWorkerRegister } from '@/components/layout/ServiceWorkerRegister';
 import { Hero } from '@/components/sections/Hero';
 import { About } from '@/components/sections/About';
 import { Services } from '@/components/sections/Services';
@@ -13,10 +14,40 @@ import { Process } from '@/components/sections/Process';
 import { Education } from '@/components/sections/Education';
 import { StatusWidget } from '@/components/sections/StatusWidget';
 import { Contact } from '@/components/sections/Contact';
+import { pricingContent } from '@/data/portfolio';
 
 export default function Home() {
+  const siteUrl = 'https://reypulgoworkhard.github.io/rey-pulgo-portfolio';
+
+  const jsonLdBreadcrumb = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteUrl}/` },
+    ],
+  };
+
+  const jsonLdFaq = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: pricingContent.faq.slice(0, 2).map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdBreadcrumb) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdFaq) }}
+      />
+      <ServiceWorkerRegister />
       <Navbar />
       <main id="main-content" className="min-h-screen">
         <Hero />
@@ -28,6 +59,7 @@ export default function Home() {
         <Experience />
         <Skills />
         <Projects />
+        <Testimonials />
         <Process />
         <Education />
         <StatusWidget />

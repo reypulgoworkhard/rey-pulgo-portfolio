@@ -3,8 +3,7 @@ const nextConfig = {
   images: { unoptimized: true },
   output: 'export',
   trailingSlash: true,
-  basePath: '',
-  assetPrefix: '/',
-}
+  basePath: '/rey-pulgo-portfolio',
+};
 
-export default nextConfig
+export default nextConfig;

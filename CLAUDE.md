@@ -1,5 +1,7 @@
 # Rey Pulgo Portfolio
 
+Last updated: 2026-12-08
+
 Premium personal portfolio website for RENANTE "REY" PULGO JR.
 
 **Core message:** "I don't just complete tasks. I help businesses organize, operate, and grow through reliable support, efficient processes, intelligent technology, and practical digital solutions."
@@ -20,13 +22,22 @@ Premium personal portfolio website for RENANTE "REY" PULGO JR.
 ```
 src/
 ├── app/
-│   ├── layout.tsx        # Root layout, SEO metadata, JSON-LD structured data, fonts
+│   ├── layout.tsx        # Root layout, SEO metadata, JSON-LD Person schema, fonts
 │   ├── page.tsx          # Main page composing all 11 sections
-│   └── globals.css       # Global styles
+│   ├── globals.css       # Global styles
+│   ├── pricing/page.tsx  # /pricing — tier cards, scope-change tracker, change-request form
+│   ├── sla/page.tsx      # /sla — service level agreement
+│   ├── privacy/page.tsx  # /privacy — privacy policy
+│   ├── blog/
+│   │   ├── page.tsx          # /blog — article list
+│   │   └── [slug]/           # /blog/[slug] — SSG article pages
+│   └── case-studies/
+│       └── [slug]/           # /case-studies/[slug] — SSG case study pages + JSON-LD
 ├── components/
 │   ├── layout/
 │   │   ├── Navbar.tsx    # Navigation with mobile menu
-│   │   └── Footer.tsx    # Footer with contact & social links
+│   │   ├── Footer.tsx    # Footer with contact & social links
+│   │   └── ServiceWorkerRegister.tsx  # PWA service worker registration
 │   ├── sections/         # 11 page sections
 │   │   ├── About.tsx
 │   │   ├── AIWorkflows.tsx
@@ -43,18 +54,23 @@ src/
 │       ├── Button.tsx    # Reusable button (isLoading prop)
 │       └── Card.tsx      # Reusable card component
 ├── lib/
-│   └── utils.ts          # cn() helper (clsx + tailwind-merge)
+│   └── utils.ts          # cn() helper (clsx + tailwind-merge), formatDate
 └── data/
-    └── portfolio.ts      # Centralized content data (all sections)
+    ├── portfolio.ts      # Centralized content data (all sections)
+    └── blog.ts           # blogContent: seed posts for /blog (slug, dates, body)
 ```
 
 ## Key Files
 
 | File | Purpose |
 |------|---------|
-| `src/app/layout.tsx` | Root layout, SEO metadata, Open Graph, Twitter cards, JSON-LD Person schema, fonts, `metadataBase: new URL('https://reypulgo.com')` |
-| `src/app/page.tsx` | Composes all 11 sections in order |
-| `src/data/portfolio.ts` | All content: skills, certifications, education, languages, projects, services, work process, testimonials, contact info |
+| `src/app/layout.tsx` | Root layout, SEO metadata, Open Graph, Twitter cards, JSON-LD Person schema, fonts, `metadataBase: new URL('https://reypulgoworkhard.github.io/')` |
+| `src/app/page.tsx` | Composes all 11 sections in order, plus BreadcrumbList + FAQPage JSON-LD |
+| `src/data/portfolio.ts` | All content: skills, certifications, education, languages, projects, services, work process, testimonials, contact info, pricing, SLA, privacy |
+| `src/data/blog.ts` | Blog content: `blogContent.posts` (slug, title, excerpt, category, readTime, publishedAt, author, tags, body) |
+| `src/app/pricing/page.tsx` | `/pricing` — pricing tiers, scope-change tracker, change-request form; BreadcrumbList + Service + FAQPage JSON-LD |
+| `src/app/case-studies/[slug]/page.tsx` | `/case-studies/[slug]` — server component, `generateStaticParams`, CreativeWork + BreadcrumbList JSON-LD per project |
+| `src/app/blog/[slug]/page.tsx` | `/blog/[slug]` — `generateStaticParams`, renders client `BlogContent` |
 | `src/components/ui/Button.tsx` | Button with `isLoading` prop |
 | `tailwind.config.js` | Design system: colors (#131211 primary, #1E1D1B secondary, #242321 card, #F55D0A accent), fonts, custom easing |
 
@@ -88,15 +104,16 @@ npm run lint   # Run ESLint
 - **Data-first:** All content lives in `src/data/portfolio.ts`. Components render from this data.
 - **Component props:** `Card` accepts `variant` ("default" \| "outlined"), `padding` ("sm" \| "md" \| "lg"), `hover` (boolean). `Button` accepts `isLoading` (boolean).
 - **Icons:** Skill categories use `icon` (SVG path string) + `iconBg` (Tailwind color class). Certifications have `credentialId` + `url`.
-- **SEO:** Metadata in `layout.tsx` with `metadataBase` set to `https://reypulgo.com`. Open Graph image at `/og-image.png`.
-- **JSON-LD:** Person structured data embedded in `layout.tsx`.
+- **SEO:** Metadata in `layout.tsx` with `metadataBase` set to `https://reypulgoworkhard.github.io/`. Open Graph image at `/og-image.png`.
+- **JSON-LD:** Person structured data in `layout.tsx`. Page-level schemas follow the house pattern: `siteUrl = 'https://reypulgoworkhard.github.io/rey-pulgo-portfolio'`, trailing-slash URLs, inline `<script type="application/ld+json" dangerouslySetInnerHTML>` in the page. `/pricing` (in a client component): BreadcrumbList + Service + FAQPage. `/case-studies/[slug]` (server component): CreativeWork + BreadcrumbList per project; unknown slugs get no schema. Home: BreadcrumbList + FAQPage. Do NOT invent `datePublished` for case studies (projectsContent has no dates); blog posts have `publishedAt`.
+- **Routing/SSG:** Static export (`output: 'export'`, `trailingSlash: true`) deployed to GitHub Pages with `basePath: '/rey-pulgo-portfolio'` in `next.config.mjs`. Dynamic routes use `generateStaticParams` (4 case studies, 4 blog posts). Internal links must use `next/link` — raw `<a href>` does not get the basePath prepended and 404s on GitHub Pages.
 
 ## Build Status
 
-Production build (`npm run build`) completes successfully — compiled with no errors or warnings, static pages generated for all routes.
+Production build (`npm run build`) completes successfully — 16/16 static pages prerender (home, pricing, sla, privacy, blog + 4 posts, 4 case studies). Remaining lint warnings are intentional: `no-img-element` (images.unoptimized static export) and `google-font-preconnect` (layout.tsx).
 
 ## Known Issues / Next Steps
 
 - Responsive layout testing across breakpoints pending
-- Deployment to Vercel/Netlify pending
-- Update `metadataBase` URL when domain goes live
+- Update `metadataBase` URL when a custom domain goes live
+- Contact and change-request forms are simulated (static export has no backend)
