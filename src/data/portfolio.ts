@@ -1392,6 +1392,20 @@ export const pricingContent = {
       description: "Change is implemented, tested, and logged in the tracker with before/after comparison. Dashboard updates in real time.",
     },
   ],
+  faq: [
+    {
+      question: "How does project pricing work?",
+      answer: "Every engagement starts with a scoped, itemised estimate. You approve the line items before work begins, and the approved estimate is the price — no surprise invoices. Starter projects begin at $2,500, Professional at $7,500, and Enterprise engagements at $15,000.",
+    },
+    {
+      question: "What happens if the scope changes mid-project?",
+      answer: "Change requests are submitted through the scope-change tracker, assessed within 2 business days, and only proceed with your written approval. Approved changes update the estimate before any work starts.",
+    },
+    {
+      question: "Do you offer monthly retainers?",
+      answer: "Yes. Social media management, virtual assistance, and data work run on hourly or monthly retainers, and any project tier can convert to a retainer after delivery. Retainer rates are locked for 12 months.",
+    },
+  ],
 };
 
 export const socialLinks = [
