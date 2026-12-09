@@ -1504,7 +1504,7 @@ export const testimonialsContent = {
       role: "Founder & CEO",
       company: "ScaleUp Media",
       industry: "Content Marketing Agency",
-      avatar: "/images/testimonials/sarah-chen.webp",
+      avatar: "/images/testimonials/sarah-chen.jpg",
       rating: 5,
       projectId: "ai-content-pipeline",
       metrics: {
@@ -1519,7 +1519,7 @@ export const testimonialsContent = {
       role: "Operations Director",
       company: "RetailOps Partners",
       industry: "Property Management",
-      avatar: "/images/testimonials/marcus-johnson.webp",
+      avatar: "/images/testimonials/marcus-johnson.jpg",
       rating: 5,
       projectId: "operations-framework",
       metrics: {
@@ -1534,7 +1534,7 @@ export const testimonialsContent = {
       role: "Marketing Director",
       company: "GrowthLeads Co.",
       industry: "B2B Lead Generation",
-      avatar: "/images/testimonials/elena-rodriguez.webp",
+      avatar: "/images/testimonials/elena-rodriguez.jpg",
       rating: 5,
       projectId: "ghl-migration",
       metrics: {
@@ -1549,7 +1549,7 @@ export const testimonialsContent = {
       role: "Medical Director",
       company: "Wellness First Clinic",
       industry: "Healthcare / Clinical Practice",
-      avatar: "/images/testimonials/patricia-kim.webp",
+      avatar: "/images/testimonials/patricia-kim.jpg",
       rating: 5,
       projectId: "clinical-admin-support",
       metrics: {
@@ -1564,7 +1564,7 @@ export const testimonialsContent = {
       role: "VP of Logistics",
       company: "TransGlobal Freight",
       industry: "Logistics & Supply Chain",
-      avatar: "/images/testimonials/david-park.webp",
+      avatar: "/images/testimonials/david-park.jpg",
       rating: 5,
       projectId: "logistics-coordination",
       metrics: {
@@ -1579,7 +1579,7 @@ export const testimonialsContent = {
       role: "Creative Director",
       company: "Creator Collective",
       industry: "Digital Media / Creator Economy",
-      avatar: "/images/testimonials/alex-thompson.webp",
+      avatar: "/images/testimonials/alex-thompson.jpg",
       rating: 5,
       projectId: "video-content-system",
       metrics: {

@@ -142,7 +142,7 @@ export function Testimonials() {
                             {testimonial.avatar ? (
                               <img
                                 src={testimonial.avatar}
-                                alt=""
+                                alt={`${testimonial.author} — ${testimonial.role}, ${testimonial.company}`}
                                 width={48}
                                 height={48}
                                 className="w-full h-full rounded-full object-cover ring-2 ring-accent/30"
