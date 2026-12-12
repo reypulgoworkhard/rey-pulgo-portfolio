@@ -112,28 +112,35 @@ export function Contact() {
     setIsSubmitting(true);
     setSubmitStatus('idle');
 
-    // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1500));
-
-    // In a real app, you would send to your backend/Formspree/EmailJS here
-    console.log('Form submitted:', formData);
-
-    setSubmitStatus('success');
-    setIsSubmitting(false);
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      company: '',
-      projectType: '',
-      ecommercePlatform: '',
-      dataVolume: '',
-      service: '',
-      budget: '',
-      timeline: '',
-      message: '',
-    });
-    setTouched({});
+    try {
+      const formId = process.env.NEXT_PUBLIC_FORMSPREE_CONTACT_ID;
+      if (!formId) throw new Error('missing form id');
+      const res = await fetch(`https://formspree.io/f/${formId}`, {
+        method: 'POST',
+        body: JSON.stringify(formData),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error('submission failed');
+      setSubmitStatus('success');
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        company: '',
+        projectType: '',
+        ecommercePlatform: '',
+        dataVolume: '',
+        service: '',
+        budget: '',
+        timeline: '',
+        message: '',
+      });
+      setTouched({});
+    } catch {
+      setSubmitStatus('error');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleReset = () => {

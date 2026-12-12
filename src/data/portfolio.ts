@@ -104,7 +104,7 @@ export const personalInfo = {
   email: "reypulgoworkhard@gmail.com",
   phone: "09603266366",
   location: "190 I-B Sun Valley, V. Rama Ave, Calamba, Cebu City, PH, 6000",
-  profileImage: "/images/profile/475770253_29059390653648133_4420107730726720238_n.webp",
+  profileImage: "/rey-pulgo-portfolio/images/profile/475770253_29059390653648133_4420107730726720238_n.webp",
   resumePath: "/Renante_Pulgo_Jr_Resume.pdf",
   calendlyUrl: "https://calendly.com/reypulgo",
   availability: "Open to freelance, contract, and full-time opportunities",

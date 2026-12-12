@@ -106,6 +106,7 @@ export const metadata: Metadata = {
 };
 
 import { ExitIntentModal } from '@/components/ui/ExitIntentModal';
+import { ParticleCursor } from '@/components/ui/ParticleCursor';
 
 export default function RootLayout({
   children,
@@ -171,6 +172,7 @@ export default function RootLayout({
         />
         {children}
         <ExitIntentModal />
+        <ParticleCursor color="#ffffff" particleCount={3} maxSize={4} />
         <script
           dangerouslySetInnerHTML={{
             __html: `if ('serviceWorker' in navigator) { window.addEventListener('load', function(){ navigator.serviceWorker.register('/sw.js').catch(function(){}); }); }`,
