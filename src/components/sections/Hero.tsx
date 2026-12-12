@@ -9,10 +9,19 @@ import Link from 'next/link';
 
 export function Hero() {
   const [mounted, setMounted] = useState(false);
+  const [imageSrc, setImageSrc] = useState(personalInfo.profileImage);
   const profileImgRef = useRef<HTMLImageElement>(null);
 
   useEffect(() => {
     setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    const base = window.location.pathname.includes('/rey-pulgo-portfolio') ? '/rey-pulgo-portfolio' : '';
+    const relativePath = personalInfo.profileImage.startsWith('/rey-pulgo-portfolio')
+      ? personalInfo.profileImage.replace('/rey-pulgo-portfolio', '')
+      : personalInfo.profileImage;
+    setImageSrc(`${base}${relativePath}`);
   }, []);
 
   const floatAnimation = {
@@ -193,7 +202,7 @@ export function Hero() {
                 {mounted ? (
                   <img
                     ref={profileImgRef}
-                    src={personalInfo.profileImage}
+                    src={imageSrc}
                     alt="Rey Pulgo - Business Operations & Digital Solutions Professional"
                     width={512}
                     height={512}
